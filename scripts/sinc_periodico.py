@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 import numpy as np
-import scipy.signal as ss
 
 L = 11
 w = np.linspace(-5 * np.pi, 5 * np.pi, 1024)

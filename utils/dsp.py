@@ -1,6 +1,4 @@
-import matplotlib.pyplot as plt
 import numpy as np
-import scipy.signal as ss
 
 
 def delta(n):
@@ -59,14 +57,8 @@ def dftmtx(N):
 def dft(x):
     N = len(x)
     X = np.zeros(N, dtype=complex)
-    # for k in range(N):
-    #     for n in range(N):
-    #         X[k] += x[n] * np.exp(-1j * 2 * np.pi * k * n / N)
 
     for k in range(N):
         X[k] = np.sum(x * np.exp(-1j * 2 * np.pi * k * np.arange(N) / N))
-
-
-
 
     return X

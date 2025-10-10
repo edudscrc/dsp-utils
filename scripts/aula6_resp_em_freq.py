@@ -1,4 +1,3 @@
-# import psd
 import numpy as np
 import scipy.signal as ss
 import matplotlib.pyplot as plt
