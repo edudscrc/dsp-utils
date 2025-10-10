@@ -46,3 +46,27 @@ def dtft(x, n, w=np.linspace(-np.pi, np.pi, 1024)):
     for w_idx in range(M):
         X[w_idx] = np.sum(x * np.exp(-1j * w[w_idx] * n))
     return w, X
+
+
+def dftmtx(N):
+    k = np.arange(N)
+    n = np.arange(N)
+    kn = k[:, np.newaxis] @ n[np.newaxis, :]
+    W = np.exp(-1j * 2. * np.pi / N)
+    return W ** kn
+
+
+def dft(x):
+    N = len(x)
+    X = np.zeros(N, dtype=complex)
+    # for k in range(N):
+    #     for n in range(N):
+    #         X[k] += x[n] * np.exp(-1j * 2 * np.pi * k * n / N)
+
+    for k in range(N):
+        X[k] = np.sum(x * np.exp(-1j * 2 * np.pi * k * np.arange(N) / N))
+
+
+
+
+    return X
